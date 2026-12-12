@@ -28,6 +28,9 @@ How to write an entry:
   in one step: Ghostfolio on Postgres and Redis, where the first account is the admin.
 - **Flowise template.** Build AI agents and LLM workflows visually, in one step: Flowise on
   Postgres, where the first account is the owner.
+- **Linkwarden template.** A bookmark manager that keeps a copy of every page, in one step:
+  Linkwarden with its Postgres and Meilisearch. The first account made is its admin; the guide
+  says to make it right after deploying and how to close sign-up after.
 - **Gotify template:** push-notification server (`gotify/server:3.2.0`) with `/app/data` on a
   volume and a generated `GOTIFY_DEFAULTUSER_PASS` for the initial `admin` user.
 - **GitLab, Gitea and Forgejo** connect like GitHub (Settings → Git → Add Git Server): with an
@@ -73,6 +76,9 @@ How to write an entry:
 
 - **The search (⌘K) scrolls again** over the projects page: the dialog's scroll lock cancelled the
   list's own wheel and touch scrolling.
+- **Import data from URL is offered for MySQL, MariaDB and Redis databases too.** The Backups tab
+  showed it for Postgres and MongoDB only, though the import takes all five. On MongoDB it now names
+  Railway's `MONGO_PUBLIC_URL` instead of `DATABASE_PUBLIC_URL`.
 - **Choosing a workspace's GitHub accounts reads as a choice.** The New Workspace dialog lists the
   accounts as checkboxes with their kind and reach, Settings → Git shows workspaces against
   accounts as a table, and an avatar no longer outgrows its row.
