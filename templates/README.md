@@ -94,6 +94,7 @@ belong to their owners and only name the app a template deploys.
 | GlitchTip | the "G" of GlitchTip's logo, from [glitchtip-frontend](https://gitlab.com/glitchtip/glitchtip-frontend/-/blob/master/src/assets/images/glitchtip-logo-v1.svg) (MIT) |
 | Wiki.js | its mark from [dashboard-icons](https://github.com/homarr-labs/dashboard-icons/blob/main/svg/wikijs.svg) (Apache-2.0) |
 | Docmost | its app mark, vectorised from the app icon by [selfh.st/icons](https://github.com/selfhst/icons) (CC-BY-4.0); the mark itself is Docmost's |
+| ntfy | ntfy's mark from [dashboard-icons](https://github.com/homarr-labs/dashboard-icons/blob/main/svg/ntfy.svg) (Apache-2.0) |
 
 ## Adding a template
 
