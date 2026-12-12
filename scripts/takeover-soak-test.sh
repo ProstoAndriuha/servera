@@ -49,7 +49,6 @@ DURATION=${DURATION:-72h}
 SEED=${SEED:-$RANDOM}
 LOG=${LOG:-$PWD/takeover-soak-$(date +%Y%m%d-%H%M).log}
 RANDOM=$SEED
-DATA_NODES="$PRIMARY $STANDBY"
 DBN=$PRIMARY SBN=$STANDBY # where the database and its standby run now
 CONTROL_PLANE=${CONTROL_PLANE:-$STANDBY} # the server the dashboard runs on
 case $DURATION in *h) SECS=$((${DURATION%h} * 3600)) ;; *m) SECS=$((${DURATION%m} * 60)) ;; *) SECS=$DURATION ;; esac
@@ -87,12 +86,21 @@ one_runs() { # exactly one server runs the database: $DBN
   [ "$a" = 1 ] && [ "$b" = 0 ] || die "the database runs on $DBN: ${a:-?} and on $(other "$DBN"): ${b:-?}"
 }
 
-# acked_since T: the ids the writers were told were committed since T (RFC 3339), on every server.
+# acked_since T: the ids the writers were told were committed since T (RFC 3339), as Servera's
+# own logs have them: the agents ship every replica's output as it is written. (Docker's own
+# reading of a container's log file stops at a line a power cut left half-written.) Newest page
+# first, then older ones.
 acked_since() {
-  local n
-  for n in $DATA_NODES; do
-    on "$n" "for c in \$(docker ps -aq --filter label=dev.servera.service=$WRITER); do docker logs --since $1 \$c 2>&1; done" 2>/dev/null || true
-  done | sed -n 's/^ok //p' | sort -u
+  local page cursor="" more=True
+  while [ "$more" = True ]; do
+    page=$(api GET "/projects/$PID/logs?environment=$ENV&q=%40service%3Awriter&from=$1&limit=1000${cursor:+&before=$cursor}") || return 0
+    echo "$page" | python3 -c 'import sys, json
+for e in json.load(sys.stdin)["entries"]:
+    if e["message"].startswith("ok "): print(e["message"][3:])'
+    more=$(echo "$page" | json 'd.get("hasMore", False)')
+    cursor=$(echo "$page" | json 'd.get("oldest", "")')
+    [ -n "$cursor" ] || break
+  done | sort -u
 }
 # check_window: every commit acknowledged since the last check is in the database. Windows overlap
 # by a minute so nothing between two checks goes unchecked.
@@ -122,7 +130,7 @@ for i in range(0, len(ids), 800): print(','.join(ids[i:i+800]))")
   CHECKED_FROM=$now
   CHECKED=$n
 }
-writing() { # the writer was told a commit succeeded in the last $1 seconds
+writing() { # the writer was told a commit succeeded in the last $1 seconds (and it was shipped)
   local since
   since=$(date -u -v-"$1"S +%FT%TZ 2>/dev/null || date -u -d "-$1 sec" +%FT%TZ)
   [ "$(acked_since "$since" | grep -c .)" -gt 0 ]
@@ -138,7 +146,7 @@ db_commits() {
   done
   die "the database on $DBN did not commit within $1 s"
 }
-wait_writing() { for _ in $(seq 1 $(($1 / 5))); do writing 10 && return 0; sleep 5; done; die "the writer did not write again within $1 s"; }
+wait_writing() { for _ in $(seq 1 $(($1 / 5))); do writing 20 && return 0; sleep 5; done; die "the writer did not write again within $1 s"; }
 load_runs() { # the load generator commits
   for _ in $(seq 1 40); do [ "$(q "$PG" "select count(*) from pgbench_history where mtime > now() - interval '2 minutes'" 2>/dev/null || echo 0)" -gt 0 ] && return 0; sleep 6; done
   die "the load generator stopped"
