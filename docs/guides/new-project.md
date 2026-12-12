@@ -54,6 +54,7 @@ and the palette offers a prompt for your AI agent that builds and deploys it her
 | Linkwarden | Linkwarden (with volumes), Postgres, Meilisearch | AGPL-3.0 |
 | Excalidraw | Excalidraw | MIT |
 | Gotify | Gotify (with a volume) | MIT |
+| FreshRSS | FreshRSS (with volumes), Postgres | AGPL-3.0 |
 
 Each app gets a generated domain, its database's connection through references
 (`${{postgres.POSTGRES_PASSWORD}}`…) and new secrets of its own. Directus's first admin is
@@ -105,6 +106,7 @@ becomes the admin instead, sign up right after deploying.
 | Linkwarden | The first account made on its sign-up page is the admin. Make it right after deploying, then close sign-up with `NEXT_PUBLIC_DISABLE_REGISTRATION=true`. |
 | Excalidraw | No sign-in: drawings stay in your browser, and nothing is stored on the server. Live collaboration uses Excalidraw's own room server. |
 | Gotify | `admin` with `GOTIFY_DEFAULTUSER_PASS`. |
+| FreshRSS | `admin` with `ADMIN_PASSWORD` (also set as the initial API password). |
 
 The **Template** palette groups them by category (Analytics, Security…); the menu beside its search
 shows one category, and the search covers names, categories and descriptions. The same templates are
