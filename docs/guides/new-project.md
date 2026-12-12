@@ -51,6 +51,7 @@ and the palette offers a prompt for your AI agent that builds and deploys it her
 | Activepieces | Activepieces (with a volume), Postgres, Redis | MIT |
 | Ghostfolio | Ghostfolio, Postgres, Redis | AGPL-3.0 |
 | Flowise | Flowise (with a volume), Postgres | Apache-2.0 |
+| Gotify | Gotify (with a volume) | MIT |
 
 Each app gets a generated domain, its database's connection through references
 (`${{postgres.POSTGRES_PASSWORD}}`…) and new secrets of its own. Directus's first admin is
@@ -99,6 +100,7 @@ becomes the admin instead, sign up right after deploying.
 | Activepieces | The first account to sign up is the platform admin; after it, people join by invitation. On plain Postgres the Knowledge Base feature stays off, as it needs pgvector. |
 | Ghostfolio | Right after deploying: 1. sign up with **Get Started**; that first account is the admin and signs in with the security token it is shown, so keep it. 2. Turn off **User Signup** in Admin Control → Overview; until then anyone can sign up. |
 | Flowise | The first account made on its Setup Account page is the owner; a second one cannot be made that way. |
+| Gotify | `admin` with `GOTIFY_DEFAULTUSER_PASS`. |
 
 The **Template** palette groups them by category (Analytics, Security…); the menu beside its search
 shows one category, and the search covers names, categories and descriptions. The same templates are
